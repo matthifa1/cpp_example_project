@@ -1,0 +1,24 @@
+# ── Target ────────────────────────────────────────────────────────────────────
+CONFIG_IDF_TARGET="esp32"
+
+# ── PSRAM (ESP32-WROVER-E: 8 MB Quad-SPI PSRAM) ──────────────────────────────
+# GPIO 16 / 17 are occupied by PSRAM on WROVER-E — do NOT use as user GPIOs.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_QUAD=y
+CONFIG_SPIRAM_TYPE_AUTO=y
+CONFIG_SPIRAM_SPEED_80M=y
+# MALLOC_CAP_SPIRAM must be passed explicitly; regular malloc stays in DRAM.
+CONFIG_SPIRAM_USE_CAPS_ALLOC=y
+
+# ── FreeRTOS ──────────────────────────────────────────────────────────────────
+CONFIG_FREERTOS_HZ=1000
+
+# ── Stack sizes ───────────────────────────────────────────────────────────────
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# ── UART ─────────────────────────────────────────────────────────────────────
+# Keeps the UART ISR in IRAM so it runs even during flash cache misses.
+CONFIG_UART_ISR_IN_IRAM=y
+
+# ── Logging ──────────────────────────────────────────────────────────────────
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
